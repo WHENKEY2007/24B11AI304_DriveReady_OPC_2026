@@ -23,6 +23,9 @@ This repository contains the practical assignments and code developed during the
 ├── Day-5/
 │   ├── task.py             # RAG Knowledge Retrieval, ChromaDB & Thread Checkpointing
 │   └── README.md           # Day 5 learnings and documentation
+├── Day-6/
+│   ├── task.py             # Multi-Agent StateGraph & Intent-Based Routing
+│   └── README.md           # Day 6 learnings and documentation
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -39,6 +42,7 @@ This repository contains the practical assignments and code developed during the
 | **[Day 3](Day-3/README.md)** | Conversational Memory & Agent Workflows | LangChain, Google GenAI, `gemini-1.5-flash`, LangGraph | • Men's Tailoring Assistant (bilingual)<br>• LCEL chain with `MessagesPlaceholder`<br>• Automated benchmark suite (`test.csv`)<br>• Autonomous agent via `create_agent` | [`Day-3/task.py`](Day-3/task.py) |
 | **[Day 4](Day-4/README.md)** | Tool Calling, Structured Outputs & Tracing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, Pydantic, gspread | • Pydantic `TailoringOrder` schema validation<br>• Structured output parsing from messy text<br>• Google Sheets integration & `@tool` decorators<br>• Tool description sensitivity & trace count metrics | [`Day-4/task.py`](Day-4/task.py) |
 | **[Day 5](Day-5/README.md)** | RAG, ChromaDB & State Checkpointing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, ChromaDB, HuggingFace, LangGraph | • 15 business facts chunked into Chroma vector store<br>• Dense embeddings (`all-MiniLM-L6-v2`)<br>• RAG retrieval tool (`search_business_knowledge`)<br>• LangGraph `InMemorySaver` thread isolation | [`Day-5/task.py`](Day-5/task.py) |
+| **[Day 6](Day-6/README.md)** | Multi-Agent Orchestration & Intent Routing | LangChain, LangGraph, `openai/gpt-oss-20b`, Pydantic | • LangGraph `StateGraph` workflow<br>• Intent-based conditional routing (`order`/`faq`/`other`)<br>• Specialized sub-agents (`faq_agent`, `order_agent`)<br>• Node-level state streaming & observability | [`Day-6/task.py`](Day-6/task.py) |
 
 ---
 
@@ -74,6 +78,12 @@ This repository contains the practical assignments and code developed during the
 - Multi-tool orchestration combining live database/sheet operations with factual grounding.
 - Multi-user conversational isolation using LangGraph thread checkpointing (`InMemorySaver`).
 
+### [Day 6: Multi-Agent Orchestration & Intent Routing with LangGraph](Day-6/README.md)
+- Hierarchical multi-agent system built using LangGraph `StateGraph`.
+- Intent-based routing with Pydantic validation across specialized branches (`order`, `faq`, `other`).
+- Domain delegation to dedicated sub-agents (`faq_agent` for queries, `order_agent` for booking).
+- Real-time graph node streaming and multi-turn state execution.
+
 ---
 
 ## ⚙️ Setup & Execution
@@ -107,4 +117,5 @@ This repository contains the practical assignments and code developed during the
    python Day-3/task.py
    python Day-4/task.py
    python Day-5/task.py
+   python Day-6/task.py
    ```
