@@ -15,8 +15,8 @@ def required(prompt: str) -> str:
         print("Please enter a value.")
 
 def collect_order() -> dict:
-    print("\\n=== Tailoring Shop: Customer Assistant ===")
-    print("I'll collect the details for your tailoring request.\\n")
+    print("\n=== Tailoring Shop: Customer Assistant ===")
+    print("I'll collect the details for your tailoring request.\n")
     while True:
         try:
             quantity = int(required("Quantity (whole number): "))
@@ -48,15 +48,15 @@ def main():
         "message": "",
     }
 
-    print("\\nOrder Manager: checking the order details...")
+    print("\nOrder Manager: checking the order details...")
     result = graph.invoke(state, config=config)
 
     # LangGraph pauses here at interrupt(). Resume the same thread after owner input.
     while "__interrupt__" in result:
         for interruption in result["__interrupt__"]:
-            print("\\n=== OWNER APPROVAL REQUIRED ===")
+            print("\n=== OWNER APPROVAL REQUIRED ===")
             print(interruption.value)
-        choice = input("\\nApprove this order? Type yes or no: ").strip().lower()
+        choice = input("\nApprove this order? Type yes or no: ").strip().lower()
         while choice not in {"yes", "no"}:
             choice = input("Please type yes or no: ").strip().lower()
         result = graph.invoke(
@@ -64,7 +64,7 @@ def main():
             config=config,
         )
 
-    print("\\n=== Workflow result ===")
+    print("\n=== Workflow result ===")
     print(result.get("message", "Workflow finished."))
     print("To count saved rows, run: python count_orders.py")
 
