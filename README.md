@@ -26,6 +26,10 @@ This repository contains the practical assignments and code developed during the
 ├── Day-6/
 │   ├── task.py             # Multi-Agent StateGraph & Intent-Based Routing
 │   └── README.md           # Day 6 learnings and documentation
+├── Day-7/
+│   ├── task.py             # Human-in-the-Loop (HITL) Approval Workflows with LangGraph
+│   ├── README.md           # Day 7 learnings and documentation
+│   └── TailoringAgent/     # Modular tailoring assistant package
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -43,6 +47,7 @@ This repository contains the practical assignments and code developed during the
 | **[Day 4](Day-4/README.md)** | Tool Calling, Structured Outputs & Tracing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, Pydantic, gspread | • Pydantic `TailoringOrder` schema validation<br>• Structured output parsing from messy text<br>• Google Sheets integration & `@tool` decorators<br>• Tool description sensitivity & trace count metrics | [`Day-4/task.py`](Day-4/task.py) |
 | **[Day 5](Day-5/README.md)** | RAG, ChromaDB & State Checkpointing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, ChromaDB, HuggingFace, LangGraph | • 15 business facts chunked into Chroma vector store<br>• Dense embeddings (`all-MiniLM-L6-v2`)<br>• RAG retrieval tool (`search_business_knowledge`)<br>• LangGraph `InMemorySaver` thread isolation | [`Day-5/task.py`](Day-5/task.py) |
 | **[Day 6](Day-6/README.md)** | Multi-Agent Orchestration & Intent Routing | LangChain, LangGraph, `openai/gpt-oss-20b`, Pydantic | • LangGraph `StateGraph` workflow<br>• Intent-based conditional routing (`order`/`faq`/`other`)<br>• Specialized sub-agents (`faq_agent`, `order_agent`)<br>• Node-level state streaming & observability | [`Day-6/task.py`](Day-6/task.py) |
+| **[Day 7](Day-7/README.md)** | Human-in-the-Loop (HITL) Workflows | LangGraph, Pydantic, Python | • LangGraph `interrupt()` & `Command(resume=...)`<br>• Structured Pydantic hand-off (`TailoringOrder`)<br>• Interactive human authorization decision gate<br>• Break-it-on-purpose side-effect experiment | [`Day-7/task.py`](Day-7/task.py) |
 
 ---
 
@@ -84,6 +89,12 @@ This repository contains the practical assignments and code developed during the
 - Domain delegation to dedicated sub-agents (`faq_agent` for queries, `order_agent` for booking).
 - Real-time graph node streaming and multi-turn state execution.
 
+### [Day 7: Human-in-the-Loop (HITL) Approval Workflows with LangGraph](Day-7/README.md)
+- Customer order intake paired with Pydantic structured hand-off validation (`TailoringOrder`).
+- Interactive execution pausing using LangGraph's native `interrupt()` primitive.
+- Workflow resumption on the same thread using `Command(resume=...)` backed by `MemorySaver`.
+- Order-of-operations safety experiment demonstrating why external side effects must follow human authorization.
+
 ---
 
 ## ⚙️ Setup & Execution
@@ -118,4 +129,5 @@ This repository contains the practical assignments and code developed during the
    python Day-4/task.py
    python Day-5/task.py
    python Day-6/task.py
+   python Day-7/task.py
    ```
