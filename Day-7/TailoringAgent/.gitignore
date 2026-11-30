@@ -1,0 +1,8 @@
+.env
+.agent/
+agent/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+data/orders.csv
