@@ -30,6 +30,10 @@ This repository contains the practical assignments and code developed during the
 │   ├── task.py             # Human-in-the-Loop (HITL) Approval Workflows with LangGraph
 │   ├── README.md           # Day 7 learnings and documentation
 │   └── TailoringAgent/     # Modular tailoring assistant package
+├── Day-8/
+│   ├── task.py             # Multi-Agent Supervisor Team with LangGraph
+│   ├── README.md           # Day 8 learnings and documentation
+│   └── Tailoring_AI_Day8/  # Multi-agent team package (Sales, Marketing, Operations)
 ├── .env.example
 ├── .gitignore
 └── README.md
@@ -48,6 +52,7 @@ This repository contains the practical assignments and code developed during the
 | **[Day 5](Day-5/README.md)** | RAG, ChromaDB & State Checkpointing | LangChain, Groq Cloud, `openai/gpt-oss-20b`, ChromaDB, HuggingFace, LangGraph | • 15 business facts chunked into Chroma vector store<br>• Dense embeddings (`all-MiniLM-L6-v2`)<br>• RAG retrieval tool (`search_business_knowledge`)<br>• LangGraph `InMemorySaver` thread isolation | [`Day-5/task.py`](Day-5/task.py) |
 | **[Day 6](Day-6/README.md)** | Multi-Agent Orchestration & Intent Routing | LangChain, LangGraph, `openai/gpt-oss-20b`, Pydantic | • LangGraph `StateGraph` workflow<br>• Intent-based conditional routing (`order`/`faq`/`other`)<br>• Specialized sub-agents (`faq_agent`, `order_agent`)<br>• Node-level state streaming & observability | [`Day-6/task.py`](Day-6/task.py) |
 | **[Day 7](Day-7/README.md)** | Human-in-the-Loop (HITL) Workflows | LangGraph, Pydantic, Python | • LangGraph `interrupt()` & `Command(resume=...)`<br>• Structured Pydantic hand-off (`TailoringOrder`)<br>• Interactive human authorization decision gate<br>• Break-it-on-purpose side-effect experiment | [`Day-7/task.py`](Day-7/task.py) |
+| **[Day 8](Day-8/README.md)** | Multi-Agent Supervisor Team | LangChain, LangGraph, Groq Cloud, `openai/gpt-oss-120b`, Pydantic | • Hybrid Supervisor (code rules + LLM routing)<br>• Sales, Marketing, Operations & HITL Approval<br>• `recursion_limit` safety & `team.log` observability | [`Day-8/task.py`](Day-8/task.py) |
 
 ---
 
@@ -95,6 +100,11 @@ This repository contains the practical assignments and code developed during the
 - Workflow resumption on the same thread using `Command(resume=...)` backed by `MemorySaver`.
 - Order-of-operations safety experiment demonstrating why external side effects must follow human authorization.
 
+### [Day 8: Multi-Agent Supervisor Team with LangGraph](Day-8/README.md)
+- Supervisor-orchestrated team delegating across Sales & Support, Marketing, Owner Approval, and Operations.
+- Hybrid routing combining deterministic Python rules (`CODE RULES FIRST`) with structured LLM decisions.
+- Human-in-the-loop order approval via `interrupt()`, CSV persistence, and `team.log` observability.
+
 ---
 
 ## ⚙️ Setup & Execution
@@ -130,4 +140,5 @@ This repository contains the practical assignments and code developed during the
    python Day-5/task.py
    python Day-6/task.py
    python Day-7/task.py
+   python Day-8/task.py
    ```
