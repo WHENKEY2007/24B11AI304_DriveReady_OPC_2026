@@ -10,6 +10,7 @@ from src.agents import sales,marketing,owner_approval,operations,decline
 log=logging.getLogger("team")
 class TeamState(TypedDict,total=False):
     message:str
+    history:list
     reply:str
     order:dict
     approved:bool
@@ -28,17 +29,21 @@ def supervisor(state:TeamState):
     done=state.get("done",[])
     if state.get("approved") is True and "operations" not in done:
         nxt,why="operations","owner approved; operations may save"
-    elif state.get("approved") is False:
-        nxt,why="FINISH","owner rejected"
+    elif state.get("approved") is False or "operations" in done:
+        nxt,why="FINISH","owner rejected" if state.get("approved") is False else "order saved"
     elif "order" in state:
         nxt,why="owner_approval","complete order needs owner approval"
     elif any(x in done for x in ["sales","marketing","operations"]):
         nxt,why="FINISH","worker already handled request"
     else:
-        d=decider.invoke([("system",PROMPT),("human",json.dumps({"message":state.get("message",""),"done":done}))])
+        hist = [getattr(m, "content", str(m)) for m in (state.get("history") or [])[-4:]]
+        d=decider.invoke([("system",PROMPT),("human",json.dumps({"message":state.get("message",""),"recent_history":hist,"done":done}))])
         nxt,why=d.next,d.reason
     log.info("supervisor -> %s (%s)",nxt,why)
-    return {"next":nxt}
+    out={"next":nxt}
+    if nxt=="FINISH" and not state.get("reply"):
+        out["reply"]="I can help with tailoring services, pricing questions, and orders. Use /menu to view our services."
+    return out
 def route(s): return s["next"]
 def approval_route(s): return "operations" if s.get("approved") else "decline"
 builder=StateGraph(TeamState)

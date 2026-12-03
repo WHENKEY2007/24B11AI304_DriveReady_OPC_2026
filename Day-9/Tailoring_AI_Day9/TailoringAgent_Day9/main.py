@@ -1,12 +1,15 @@
 import logging, os
+from pathlib import Path
 from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters
-load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 from src.telegram_app import start, menu, myid, on_message, on_approval
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s",
-    handlers=[logging.FileHandler("team.log", encoding="utf-8"), logging.StreamHandler()])
+    handlers=[logging.FileHandler(BASE_DIR / "team.log", encoding="utf-8"), logging.StreamHandler()])
 logging.getLogger("httpx").setLevel(logging.WARNING)
 
 def main():

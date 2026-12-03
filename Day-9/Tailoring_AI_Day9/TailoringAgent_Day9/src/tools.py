@@ -6,7 +6,8 @@ from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain.tools import tool
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 log = logging.getLogger("team")
 key = os.getenv("GROQ_API_KEY")
 if not key or key.startswith("put_your_"):
@@ -61,7 +62,7 @@ def search_faq(question: str) -> str:
     return "\n".join(answers) if answers else "I don't have a confirmed answer. Please ask the owner."
 
 def _csv_backup(order):
-    path = Path("data/orders.csv"); path.parent.mkdir(parents=True, exist_ok=True)
+    path = BASE_DIR / "data" / "orders.csv"; path.parent.mkdir(parents=True, exist_ok=True)
     fields = ["customer_name","phone","garment","service","quantity","delivery_date",
               "measurements","instructions","estimated_total","status","created_at"]
     new = not path.exists() or path.stat().st_size == 0
@@ -85,8 +86,11 @@ def save_order(order):
         import gspread
         from google.oauth2.service_account import Credentials
         cred_file = os.getenv("GOOGLE_CREDENTIALS_FILE", "credentials.json")
-        if not Path(cred_file).exists(): raise FileNotFoundError(f"Missing {cred_file}")
-        creds = Credentials.from_service_account_file(cred_file, scopes=[
+        cred_path = Path(cred_file)
+        if not cred_path.exists() and (BASE_DIR / cred_file).exists():
+            cred_path = BASE_DIR / cred_file
+        if not cred_path.exists(): raise FileNotFoundError(f"Missing {cred_file}")
+        creds = Credentials.from_service_account_file(str(cred_path), scopes=[
             "https://www.googleapis.com/auth/spreadsheets",
             "https://www.googleapis.com/auth/drive",
         ])
